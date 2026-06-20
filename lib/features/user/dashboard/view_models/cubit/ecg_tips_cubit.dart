@@ -47,10 +47,15 @@ ECG Summary:
       final response = await model.generateContent([
         Content.multi([TextPart(prompt)])
       ]);
+      if (response.candidates.isEmpty) {
+        emit(EcgTipsFailure('No response from AI.'));
+        return;
+      }
       final botReply = response.candidates.first.content.parts
           .whereType<TextPart>()
           .map((e) => e.text)
           .join('\n');
+      tips = botReply;
       await cacheHelper.saveLastEcgRecordTrips(botReply);
       emit(EcgTipsLoaded());
     } catch (e) {

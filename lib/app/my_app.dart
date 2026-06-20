@@ -3,12 +3,9 @@ import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pulse_care/core/app_route/app_routes.dart';
-import 'package:pulse_care/core/app_route/route_names.dart';
 import 'package:pulse_care/core/utilies/colors/app_colors.dart';
 import 'package:pulse_care/core/utilies/sizes/sized_config.dart';
 import 'package:pulse_care/features/auth/sign_in/view_models/cubit/sign_in_cubit.dart';
-import 'package:pulse_care/features/auth/sign_in/views/screens/sign_in_screen.dart';
-import 'package:pulse_care/features/splash/views/screens/splash_screen.dart';
 import 'package:pulse_care/features/user/home/views/screens/home_screen.dart';
 
 final navigatorKey = GlobalKey<NavigatorState>();

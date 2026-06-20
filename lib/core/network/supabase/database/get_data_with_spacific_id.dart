@@ -13,10 +13,13 @@ Future<List<Map<String, dynamic>>> getDataWithSpacificId({
   final supabase = getIt<SupabaseClient>();
 
   try {
-    final response =
-        await supabase.from(tableName).select().eq(primaryKey ?? 'id', id)
-        // .order(orderBy ?? 'created_at')
-        ;
+    final query = supabase
+        .from(tableName)
+        .select()
+        .eq(primaryKey ?? 'id', id);
+    final response = orderBy != null
+        ? await query.order(orderBy!, ascending: false)
+        : await query;
 
     if (response.isNotEmpty) {
       return response;

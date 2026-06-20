@@ -5,15 +5,15 @@ import 'package:pulse_care/core/constants/app_constants.dart';
 class EcgRecordModel {
   final List<double> values;
   final int samplingRate;
-  final double riskPercentage;
-  final String riskLevel;
+  final double? riskPercentage;
+  final String? riskLevel;
   final DateTime createdAt;
 
   EcgRecordModel({
     required this.values,
     required this.samplingRate,
-    required this.riskPercentage,
-    required this.riskLevel,
+    this.riskPercentage,
+    this.riskLevel,
     required this.createdAt,
   });
 
@@ -32,17 +32,21 @@ class EcgRecordModel {
       values: (json['ecg_values'] as List)
           .map((e) => (e as num).toDouble())
           .toList(),
-      samplingRate: json['sampling_rate'],
-      riskPercentage: (json['risk_percentage'] as num).toDouble(),
-      riskLevel: json['risk_level'],
+      samplingRate: json['sampling_rate'] as int,
+      riskPercentage: json['risk_percentage'] != null
+          ? (json['risk_percentage'] as num).toDouble()
+          : null,
+      riskLevel: json['risk_level'] as String?,
       createdAt: DateTime.parse(json['created_at']),
     );
   }
 // مساعدات للعرض
   bool get isWarning =>
-      riskLevel.toLowerCase().contains('warn') || riskPercentage > 15.0;
+      (riskLevel?.toLowerCase().contains('warn') ?? false) ||
+      (riskPercentage != null && riskPercentage! > 15.0);
+
   String get riskStatus {
-    final risk = riskPercentage.clamp(0, 100);
+    final risk = (riskPercentage ?? 0).clamp(0, 100);
     log('risk: $risk');
     if (risk <= 15) {
       return AppConstants.ecgFilters[1];

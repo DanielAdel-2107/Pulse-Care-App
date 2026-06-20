@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:pulse_care/app/my_app.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pulse_care/core/app_route/route_names.dart';
 import 'package:pulse_care/core/cache/cache_helper.dart';
 import 'package:pulse_care/core/di/dependancy_injection.dart';
 import 'package:pulse_care/core/local_notifications/local_notifications_services.dart';
+import 'package:pulse_care/core/services/notification_service.dart';
 import 'package:pulse_care/core/utilies/colors/app_colors.dart';
 import 'package:pulse_care/core/utilies/extensions/app_extensions.dart';
-import 'package:pulse_care/features/user/profile/models/emergency_contact_model.dart';
+import 'package:pulse_care/features/user/privacy_policy/views/screens/privacy_policy_screen.dart';
 import 'package:pulse_care/features/user/profile/views/screens/profile_screen.dart';
+import 'package:pulse_care/features/user/settings/view_models/cubit/emergency_contacts_cubit.dart';
 import 'package:pulse_care/features/user/settings/views/widgets/consent_section.dart';
 import 'package:pulse_care/features/user/settings/views/widgets/emergency_contacts_section.dart';
 import 'package:pulse_care/features/user/settings/views/widgets/notification_section.dart';
@@ -24,10 +26,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _dataSharingConsent = true;
   bool _emergencyNotification = true;
 
-  final List<EmergencyContact> _contacts = [
-    EmergencyContact(name: 'Sarah (Spouse)', phone: '+20 123 456 7890'),
-    EmergencyContact(name: 'Dr. Ahmed (Doctor)', phone: '+20 987 654 3210'),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    context.read<EmergencyContactsCubit>().getContacts();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,9 +59,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     icon: Icons.privacy_tip_outlined,
                     title: 'Privacy Policy',
                     subtitle: 'Learn how we protect your data',
-                    onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                          content: Text('Opening Privacy Policy...')),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (_) => const PrivacyPolicyScreen()),
                     ),
                   ),
                   const SizedBox(height: 24),
@@ -87,6 +91,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       if (value) {
                         await LocalNotificationsServices
                             .showNotificationFirstThenDaily10AM();
+                        await NotificationService().createDailyHeartTip();
                       } else {
                         await LocalNotificationsServices.cancelNotifications();
                       }
@@ -99,7 +104,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     },
                   ),
                   const SizedBox(height: 24),
-                  EmergencyContactsSection(contacts: _contacts),
+                  const EmergencyContactsSection(),
                   const SizedBox(height: 32),
                   _buildLogoutButton(context),
                 ],

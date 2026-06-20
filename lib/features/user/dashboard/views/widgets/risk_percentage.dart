@@ -10,8 +10,8 @@ class RiskPercentage extends StatelessWidget {
     required this.riskLevel,
   });
 
-  final double riskPercentage;
-  final String riskLevel;
+  final double? riskPercentage;
+  final String? riskLevel;
   @override
   Widget build(BuildContext context) {
     return Expanded(
@@ -21,14 +21,14 @@ class RiskPercentage extends StatelessWidget {
           CircularPercentIndicator(
             radius: SizeConfig.width * 0.18,
             lineWidth: SizeConfig.width * 0.02,
-            percent: ((riskPercentage) / 100).clamp(0.0, 1.0),
+            percent: ((riskPercentage ?? 0) / 100).clamp(0.0, 1.0),
             center: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text('${riskPercentage}%',
+                Text('${(riskPercentage ?? 0).toStringAsFixed(1)}%',
                     style: AppTextStyles.title28WhiteColorW500),
                 SizedBox(height: SizeConfig.width * 0.005),
-                Text(riskLevel,
+                Text(riskLevel ?? 'N/A',
                     style: AppTextStyles.title16White70W500),
               ],
             ),

@@ -108,7 +108,7 @@ class _TrendsHistoryScreenState extends State<TrendsHistoryScreen> {
     if (filtered.isEmpty) return [];
     return filtered.asMap().entries.map((e) {
       final r = e.value;
-      double bpm = 68 + (r.riskPercentage * 0.75);
+      double bpm = 68 + ((r.riskPercentage ?? 0) * 0.75);
       return FlSpot(e.key.toDouble(), bpm.clamp(50.0, 160.0));
     }).toList();
   }
@@ -116,7 +116,7 @@ class _TrendsHistoryScreenState extends State<TrendsHistoryScreen> {
   List<FlSpot> _getRiskScoreSpots(List<EcgRecordModel> filtered) {
     if (filtered.isEmpty) return [];
     return filtered.asMap().entries.map((e) {
-      return FlSpot(e.key.toDouble(), e.value.riskPercentage.clamp(0.0, 100.0));
+      return FlSpot(e.key.toDouble(), (e.value.riskPercentage ?? 0).clamp(0.0, 100.0));
     }).toList();
   }
 
@@ -125,7 +125,9 @@ class _TrendsHistoryScreenState extends State<TrendsHistoryScreen> {
 
     final moves = <RiskMovement>[];
     for (int i = 1; i < filtered.length; i++) {
-      final diff = filtered[i].riskPercentage - filtered[i - 1].riskPercentage;
+      final curr = filtered[i].riskPercentage ?? 0;
+      final prev = filtered[i - 1].riskPercentage ?? 0;
+      final diff = curr - prev;
       if (diff.abs() >= 4.0) {
         moves.add(RiskMovement(diff < 0 ? 'Noticeable improvement' : 'Risk increased', diff));
       }

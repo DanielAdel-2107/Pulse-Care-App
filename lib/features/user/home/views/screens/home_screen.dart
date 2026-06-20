@@ -5,13 +5,17 @@ import 'package:pulse_care/core/cache/cache_helper.dart';
 import 'package:pulse_care/core/di/dependancy_injection.dart';
 import 'package:pulse_care/core/utilies/colors/app_colors.dart';
 import 'package:pulse_care/core/utilies/extensions/app_extensions.dart';
+import 'package:pulse_care/features/user/alarms/view_models/cubit/notifications_cubit.dart';
 import 'package:pulse_care/features/user/alarms/views/screens/alarms_screen.dart';
 import 'package:pulse_care/features/user/dashboard/view_models/cubit/ecg_history_cubit.dart';
 import 'package:pulse_care/features/user/dashboard/view_models/cubit/ecg_tips_cubit.dart';
 import 'package:pulse_care/features/user/dashboard/views/screens/dashboard_screen.dart';
 import 'package:pulse_care/features/user/ecg_history/views/screens/ecg_history_screen.dart';
+import 'package:pulse_care/features/user/settings/view_models/cubit/emergency_contacts_cubit.dart';
 import 'package:pulse_care/features/user/settings/views/screens/settings_screen.dart';
 import 'package:pulse_care/features/user/trends_history/views/screens/trends_history_screen.dart';
+
+const Color primaryGreen = Color(0xFF1B4332);
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -48,6 +52,12 @@ class _HomeScreenState extends State<HomeScreen> {
             BlocProvider(
               create: (context) => EcgTipsCubit(),
             ),
+            BlocProvider(
+              create: (context) => EmergencyContactsCubit(),
+            ),
+            BlocProvider(
+              create: (context) => NotificationsCubit(),
+            ),
           ],
           child: SafeArea(
             child: Column(
@@ -61,7 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Good Morning, ${getIt<CacheHelper>().getUserModel()!.fullName ?? "User"} 👋',
+                            'Good Morning, ${getIt<CacheHelper>().getUserModel()?.fullName ?? "User"} 👋',
                             style: const TextStyle(
                                 fontSize: 20, fontWeight: FontWeight.bold),
                           ),
